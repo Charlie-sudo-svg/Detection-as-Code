@@ -1,1 +1,1 @@
-# Sigma Rule Anatomy
+# Sigma Rules
