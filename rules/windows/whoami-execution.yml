@@ -1,1 +1,9 @@
-title: Whoami.exe Execution
+title: whoami.exe Execution
+id: f093471c-473b-4a7d-a03f-112a2acb3acb
+status: test
+description: Detects whoami.exe execution on a Windows system.
+author: Charles Paley
+date: 12/17/2026
+logsource:
+    category: process_creation
+    product: windows
