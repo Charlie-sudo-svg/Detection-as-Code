@@ -1,0 +1,19 @@
+title: Scheduled Task Execution
+id: 7c1f0a52-3b8e-4d69-9a47-5e2d8c6b1f03
+status: experimental
+description: Detects execution of a scheduled task
+references: 
+  - https://attack.mitre.org/techniques/T1053/005/
+author: Charles Paley
+logsource:
+    category: process_creation
+    product: Windows
+detection:
+    selection:
+        Image|endswith: '\schtasks.exe'
+        CommandLine|contains: '\create'
+    condition: selection
+falsepositives:
+    - Admin scripts
+    - Software installers & updaters
+  
