@@ -1,0 +1,19 @@
+title: Run Key Persistence
+id: 3e16171f-4279-4271-80fe-c85c68575072
+status: experimental
+description: Checks for run key persistence in the registry, which is commonly used by attackers to maintain persistence and connect to a C2 server.
+author: Charles Paley
+references:
+  - https://attack.mitre.org/techniques/T1547/001/
+logsource:
+    category: registry_set
+    product: windows
+detection:
+    selection:
+      TargetObject|contains: 
+          - '\Microsoft\Windows\CurrentVersion\Run'
+          - '\Microsoft\Windows\CurrentVersion\RunOnce'
+    filter_edge:
+      Image: 'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
+    condition: selection and not filter_edge
+    
