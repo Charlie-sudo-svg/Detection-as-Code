@@ -1,0 +1,17 @@
+title: Kerberoasting
+id: 1ff3c309-45fa-4be0-9b63-07e833095952
+status: experimental
+description: Detects RC4 TGS requests
+author: Charles Paley
+references: 
+    - https://attack.mitre.org/techniques/T1558/003/
+logsource:
+    category: security
+    product: windows
+detection:
+    selection:
+        EventID: 4769
+        TicketEncryptionType: '0x17'
+    condition: selection
+falsepositives: Legacy systems still may be used in which RC4 tickets will still be granted.
+level: medium
