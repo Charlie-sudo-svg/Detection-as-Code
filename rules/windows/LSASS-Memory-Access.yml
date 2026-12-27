@@ -1,0 +1,22 @@
+title: LSASS Memory Access
+id: 1a2a3842-b682-44b9-86e8-7f45e835bfac
+status: experimental
+description: Checks for LSASS memory access or mimikatz dumps
+author: Charles Paley
+references:
+    - https://attack.mitre.org/techniques/T1003/001/
+logsource:
+    service: sysmon
+    product: windows
+detection:
+    selection1:
+        TargetImage|endswith: '\lsass.exe'
+        GrantedAccess:
+            - '0x1010'
+            - '0x1410'
+            - '0x1438'
+            - '0x143a'
+            - '0x1fffff'
+    condition: selection
+falsepositives: Antivirus and EDR agents.
+level: medium
