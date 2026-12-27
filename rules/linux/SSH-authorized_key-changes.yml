@@ -1,0 +1,17 @@
+title: SSH authorized_key changes
+id: fce9d266-de44-49ec-bf1c-2fee282815b8
+status: experimental
+description: Detects changes to SSH authorized_keys files, which attackers can use to keep access to a Linux server. Only works if there is an audit watch on the file.
+author: Charles Paley
+references: 
+    - https://attack.mitre.org/techniques/T1098/004/
+logsource:
+    product: linux
+    service: auditd
+detection:
+    selection:
+        name|contains: 'authorized_keys'
+    condition: selection
+falsepositives:
+  - There may actually be authorized changes to the authorized SSH keyhs allowed on the server. With that being said, caution is still needed.
+level: high
