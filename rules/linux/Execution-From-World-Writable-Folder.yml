@@ -1,0 +1,20 @@
+title: Execution From World-Writable Folder
+id: 9b2e0c1d-c5e3-4bee-8cde-58552c730971
+status: experimental
+description: Checks for execution from world writable folders.
+author: Charles Paley
+references: 
+    - https://attack.mitre.org/techniques/T1059/004/
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    selection:
+      Image|startswith:
+          - '/tmp'
+          - '/var/tmp'
+          - '/dev/shm'
+    condition: selection
+falsepositives: 
+    - Might catch legitmate software installers in these folders
+level: medium 
