@@ -1,3 +1,22 @@
 title: Kernel Module Loading
 id: b3d99b64-b382-48a2-9a4e-22184570a0e6
-status: not finished
+status: experimental
+description: Checks for malicious use of kernel modules being loaded onto a linux system. 
+author: Charles Paley
+references: 
+  - https://attack.mitre.org/techniques/T1547/006/
+logsource:
+    category: auditd
+    product: linux
+detection:
+    selection:
+      type: 'SYSCALL'
+      syscall:
+          - 'finit_module'
+          - 'init_module'
+          - 'delete_module'
+    condition: selection
+falsepositives:
+    - Legit modules loading at boot
+    - Package managers and virtualization software loading modules. 
+level: low  
