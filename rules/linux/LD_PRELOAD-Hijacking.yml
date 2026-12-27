@@ -1,0 +1,18 @@
+title: LD_PRELOAD Hijacking
+id: 02f88f81-da11-4472-9376-bc47777823c0
+status: experimental
+description: Catches malicious use of the commonly abused LD_PRELOAD file to load malicious code onto a Linux system. Only works with an auditd watcher.
+author: Charles Paley
+references: 
+    - https://attack.mitre.org/techniques/T1574/006/
+logsource:
+    product: linux
+    service: auditd
+detection:
+    selection:
+      type: 'PATH'
+      name|contains: 'ld.so.preload'
+    condition: selection
+falsepositives:
+    - Software that legitimately preloads a library system-wide, such as some monitoring or security agents
+level: high
