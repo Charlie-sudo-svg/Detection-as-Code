@@ -9,9 +9,10 @@ logsource:
     category: security
     product: windows
 detection:
-    EventID: 1102
-    Provider_Name: Microsoft-Windows-Eventlog
-condition: selection
+    selection:
+        EventID: 1102
+        Provider_Name: Microsoft-Windows-Eventlog
+    condition: selection
 falsepositives:
     - Legit log administration
 level: high
