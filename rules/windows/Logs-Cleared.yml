@@ -1,0 +1,17 @@
+title: Cleared Logs
+id: a6ae35df-9c49-4902-8778-032c06210d90
+status: experimental
+description: Checks for cleared logs with event ID 1102, could indicate an attacker accessed the system and is destroying evidence.
+author: Charles Paley
+references:
+    - https://attack.mitre.org/techniques/T1685/005/
+logsource:
+    category: security
+    product: windows
+detection:
+    EventID: 1102
+    Provider_Name: Microsoft-Windows-Eventlog
+condition: selection
+falsepositives:
+    - Legit log administration
+level: high
