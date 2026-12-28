@@ -18,5 +18,6 @@ detection:
             - '0x143a'
             - '0x1fffff'
     condition: selection
-falsepositives: Antivirus and EDR agents.
+falsepositives:
+    - Antivirus and EDR agents.
 level: medium
