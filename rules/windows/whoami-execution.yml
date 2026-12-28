@@ -1,6 +1,6 @@
 title: whoami.exe Execution
 id: f093471c-473b-4a7d-a03f-112a2acb3acb
-status: test
+status: experimental
 description: Detects whoami.exe execution on a Windows system.
 references:
     - https://attack.mitre.org/techniques/T1033/
