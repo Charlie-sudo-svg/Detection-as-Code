@@ -13,5 +13,6 @@ detection:
         EventID: 4769
         TicketEncryptionType: '0x17'
     condition: selection
-falsepositives: Legacy systems still may be used in which RC4 tickets will still be granted.
+falsepositives: 
+    - Legacy systems still may be used in which RC4 tickets will still be granted.
 level: medium
