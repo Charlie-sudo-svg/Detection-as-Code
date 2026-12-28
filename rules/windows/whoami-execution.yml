@@ -4,8 +4,7 @@ status: test
 description: Detects whoami.exe execution on a Windows system.
 references:
     - https://attack.mitre.org/techniques/T1033/
-author: Charles Paley
-date: 12/17/2026
+author: Charles Paley'
 logsource:
     category: process_creation
     product: windows
